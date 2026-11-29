@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mystique Bloom | Data Visualization</title>
+
+    <link rel="stylesheet" href="./style.css" />
+    
+    <link rel="icon" type="image/x-icon" href="./assets/loading-tree.svg" style="width: 2vw; height: auto;">
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/p5@2.3/lib/p5.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <script src="./l-system.js"></script>
+    <script src="./main.js"></script>
+  </head>
+
+  <body>
+    <div id="loading" role="status">
+      <div class="loading-inner">
+        <img src="./assets/loading-tree.svg" alt="" class="loading-tree" style="width: 16px; height: auto;" />
+        <p>planting "TREES"...</p>
+      </div>
+    </div>
+
+    <header id="masthead">
+      <button
+        id="about-btn"
+        type="button"
+        data-popover="about-popover"
+        aria-expanded="false"
+        aria-controls="about-popover"
+      >
+        .about/ the project
+      </button>
+
+      <h1>MYSTIQUE BLOOM</h1>
+      <h2>
+        Reimagining 36 districts of Maharashtra as trees,<br> based on 2011
+        <a href="https://www.kaggle.com/datasets/tusharkute/maharashtra-districts">CENSUS</a> data.
+
+        <button class="why-btn" type="button" data-popover="why-popover" aria-expanded="false" aria-controls="why-popover">
+          <i/>why 2011 census?<img src="./assets/icon_blue.svg" alt="why 2011 census data?" id="svg"></img>
+        </button>
+
+      </h2>
+
+      <p id="bodytext">
+        Each tree encodes six census features. Hover over a tree to explore.
+      </p>
+
+      <ul id="legend" aria-label="What each census feature controls">
+        <li>
+          <span class="data">Sex ratio</span><span class="arrow">→</span
+          ><span class="visual"
+            ><span class="brackets">(inv.)</span> Canopy lean</span
+          >
+        </li>
+        <li>
+          <span class="data">Literacy rate</span><span class="arrow">→</span
+          ><span class="visual">Glow Intensity</span>
+        </li>
+        <li>
+          <span class="data">Population Density</span
+          ><span class="arrow">→</span><span class="visual">Petal size</span>
+        </li>
+        <li>
+          <span class="data">Area</span><span class="arrow">→</span
+          ><span class="visual">Branch thickness</span>
+        </li>
+        <li>
+          <span class="data">Population</span><span class="arrow">→</span
+          ><span class="visual">Trunk thickness</span>
+        </li>
+        <li>
+          <span class="data">Urban Population</span><span class="arrow">→</span
+          ><span class="visual"
+            ><span class="brackets">(inv.)</span> Canopy angle</span
+          >
+        </li>
+      </ul>
+    </header>
+
+    <section id="hero">
+      <div id="tree-stage">
+        <div id="slot-overlay"></div>
+      </div>
+
+      <div id="hero-info"></div>
+    </section>
+
+    <section id="gallery">
+      <h3 id="gallery-title">Districts of Maharashtra</h3>
+
+      <div id="gallery-filters">
+        <div class="filter-search">
+          <label for="district-search" class="sr-only">Search districts</label>
+          <input
+            id="district-search"
+            type="search"
+            placeholder="Search district…"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="filter-sort">
+          <label for="sort-type">Sort by</label>
+
+          <select id="sort-type" name="sort-type">
+            <option value="alphabetical">A-Z</option>
+            <option value="alphabeticalDesc">Z-A</option>
+            <option value="desc">Most</option>
+            <option value="asc">Least</option>
+          </select>
+
+          <select
+            id="sort-metric"
+            name="sort-metric"
+            aria-label="Feature"
+            disabled
+          >
+            <option value="area">Area (in sq. km.)</option>
+            <option value="population">Population</option>
+            <option value="density">Population Density (per sq. km.)</option>
+            <option value="sexRatio">Sex Ratio (per 1,000 males)</option>
+            <option value="literacy">Literacy Rate (%)</option>
+            <option value="urbanPopulation">Urban Population (%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="district-grid"></div>
+    </section>
+
+    <div
+      id="about-popover"
+      class="popover"
+      data-align="right"
+      role="dialog"
+      aria-labelledby="about-title"
+      hidden
+    >
+      <button class="popover-close" type="button" data-popover-close aria-label="Close about">
+        ×
+      </button>
+
+      <div class="popover-body">
+        <h2 id="about-title">About Mystique Bloom</h2>
+
+        <p>
+          It started with a pun. I came across Harshit Agrawal's <a href="https://harshitagrawal.com/data-excavations-the-new-soil/">
+          <em>'Data is the new (s)oil'</em></a>, and the wordplay refused to leave my
+          head. It made me wonder, <i>"what if data felt less like a spreadsheet and
+          more like something that </i><em>grows</em>?". There's a delicious irony in
+          it, because technology is about as far from nature as it gets, and
+          that tension is exactly what I wanted to play with.
+        </p>
+
+        <p>
+          So I began imagining the districts of Maharashtra as trees, with every
+          part of a tree speaking for a different census number. Then I stumbled
+          onto L-systems- a handful of simple rewriting rules, first used to
+          describe how plants grow. Suddenly the idea had a way to actually
+          sprout. One set of rules, thirty-six very different trees.
+        </p>
+
+        <p class="pull-quote">
+          The name, '<em>Mystique</em> Bloom' is a nod to Mystique from X-Men, who becomes whoever the
+          moment needs. The same rules shape-shift into a new tree for every
+          district. And the pink? It is a reference to the state flower of Maharashtra, <a href="https://en.wikipedia.org/wiki/Lagerstroemia_speciosa#HeroSection" id="fool">Jarul (a.k.a. Tamhan in Marathi)</a>.
+        </p>
+
+        <p>
+          Mystique Bloom began as an excuse to learn TouchDesigner. It became a
+          video of every district's tree swaying on loop, shown at our master's
+          exhibition. My AR and Data-Viz professor gave me a wonderful nudge:
+          let people explore, and let them set trees side by side, so the story
+          makes sense without me in the room. This version is my answer. Hover a
+          tree to see what each part means, compare up to three districts, and
+          search and sort all 36.
+        </p>
+
+        <p>
+          Data Census of India 2011, via the
+          <a
+            href="https://www.kaggle.com/datasets/tusharkute/maharashtra-districts"
+            >Kaggle Maharashtra Districts dataset</a
+          >
+          (Apache 2.0).
+        </p>
+
+        <div class="about-links">
+          <a href="https://github.com/mjlmb-z/Mystique_Bloom--Data_Visualisation_using_Touchdesigner" target="_blank" rel="noopener noreferrer"
+            >🔗 GitHub repo</a
+          >
+          <a href="https://www.behance.net/gallery/245768719/Mystique-Bloom-Data-Vizualization" target="_blank" rel="noopener noreferrer"
+            >🔗 Behance project</a
+          >
+          <a href="https://www.instagram.com/oad.ris/" target="_blank" rel="noopener noreferrer"
+            >Instagram ↗</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="why-popover"
+      class="popover small"
+      role="dialog"
+      aria-labelledby="why-title"
+      hidden
+    >
+      <div class="popover-body">
+        <h2 id="why-title">Why the 2011 census?</h2>
+
+        <p>
+          It is the most recent census whose results have been published. The
+          one due in 2021 could not go ahead on schedule because of the COVID-19
+          pandemic.
+        </p>
+
+        <p>
+          The next, <strong>Census 2027</strong>, is already under way:
+          house-listing ran from April to September 2026, and counting people
+          begins in February 2027. It will be India's first digital census, and
+          it will also record caste for all communities. Until 2011, only
+          Scheduled Castes and Scheduled Tribes were counted.
+        </p>
+
+        <p>
+          Until those results are released, 2011 remains the latest official
+          baseline, so these trees show Maharashtra's districts as they were
+          then. Districts created since, like Palghar, use figures apportioned
+          from their parent district.
+        </p>
+
+        <p>
+          <a
+            href="https://www.pib.gov.in/PressNoteDetails.aspx?id=158344&NoteId=158344&ModuleId=3&reg=3&lang=1"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Official details (PIB) ↗</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <div id="tooltip" aria-label="tooltip" role="tooltip"></div>
+
+    <footer id="footnote"> February 2026 | Made by  `<a href="https://www.linkedin.com/in/liklasinha/">Likla Sinha </a>'</footer>
+
+    <script>
+      (function () {
+        const MARGIN = 12;
+        let openTrigger = null;
+
+        const popoverOf = (trigger) =>
+          document.getElementById(trigger.dataset.popover);
+
+        function place(trigger, popover) {
+          const rect = trigger.getBoundingClientRect();
+          const width = popover.offsetWidth;
+
+          let left =
+            popover.dataset.align === "right"
+              ? rect.right - width
+              : rect.left + rect.width / 2 - width / 2;
+
+          left = Math.max(
+            MARGIN,
+            Math.min(left, window.innerWidth - width - MARGIN),
+          );
+
+          popover.style.left = `${left + window.scrollX}px`;
+          popover.style.top = `${rect.bottom + window.scrollY + 10}px`;
+          popover.style.setProperty(
+            "--arrow-x",
+            `${rect.left + rect.width / 2 - left}px`,
+          );
+        }
+
+        function close() {
+          if (!openTrigger) return;
+
+          popoverOf(openTrigger).hidden = true;
+          openTrigger.setAttribute("aria-expanded", "false");
+          openTrigger = null;
+        }
+
+        function open(trigger) {
+          close();
+
+          const popover = popoverOf(trigger);
+          popover.hidden = false;
+          place(trigger, popover);
+
+          trigger.setAttribute("aria-expanded", "true");
+          openTrigger = trigger;
+        }
+
+        document.querySelectorAll("[data-popover]").forEach((trigger) => {
+          trigger.addEventListener("click", (event) => {
+            event.stopPropagation();
+            openTrigger === trigger ? close() : open(trigger);
+          });
+        });
+
+        document.addEventListener("click", (event) => {
+          if (!openTrigger) return;
+
+          if (
+            event.target.closest("[data-popover-close]") ||
+            !event.target.closest(".popover")
+          ) {
+            close();
+          }
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && openTrigger) {
+            const trigger = openTrigger;
+            close();
+            trigger.focus();
+          }
+        });
+
+        window.addEventListener("resize", () => {
+          if (openTrigger) place(openTrigger, popoverOf(openTrigger));
+        });
+      })();
+    </script>
+
+  </body>
+</html>
