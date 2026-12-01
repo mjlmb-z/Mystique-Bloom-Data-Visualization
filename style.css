@@ -193,7 +193,7 @@ body {
 }
 
 .why-btn em {
-  font-family: Helvetica, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .why-btn:hover,
@@ -804,6 +804,7 @@ select:disabled {
 #footnote {
   font-family: inherit;
   font-size: 12px;
+  font-style: normal;
   text-align: center;
 
   margin: 0 auto;
